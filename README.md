@@ -1,9 +1,9 @@
-# homework-22
+# homework-23
 
 ## Описание
 
 Одностраничное приложение **(SPA) «Контакты»**, реализованное на **React + TypeScript**
-с использованием **Redux + React Redux + Redux Thunk**.
+с использованием **Redux Toolkit + RTK Query**.
 
 Проект представляет собой рефакторинг приложения с локальным состоянием **(useState)**
 в централизованное хранилище Redux с асинхронной загрузкой данных
@@ -11,8 +11,8 @@
 
 Проект построен с упором на:
 
-- Redux как менеджер состояния
-- Redux Thunk для асинхронной логики
+- Redux Toolkit как менеджер состояния
+- RTK Query для получения серверных данных и кэширования
 - React Router v6
 - Feature-Sliced Design (FSD)
 - работу с селекторами и derived state
@@ -55,15 +55,15 @@
 
 Асинхронная загрузка данных
 
-- данные загружаются через mock API
-- используется Redux Thunk
+- данные загружаются через **RTK Query**
+- серверные данные (контакты и группы) хранятся в **RTK Query cache** и не дублируются в redux-slices
+- предусмотрена возможность повторной загрузки при ошибке (**refetch**)
 
-для каждого запроса реализованы состояния:
+для каждого запроса доступны состояния:
 
 - loading
 - error
 - loaded
-- предусмотрена возможность повторной загрузки при ошибке
 
 ---
 
@@ -71,9 +71,9 @@
 
 - **React**
 - **TypeScript**
-- **Redux**
+- **Redux Toolkit**
+- **RTK Query**
 - **React Redux**
-- **Redux Thunk**
 - **Reselect**
 - **React Router v6**
 - **React Bootstrap**
@@ -87,7 +87,7 @@
 
 - **app** — инициализация приложения, store, providers, роутинг
 - **pages** — страницы приложения
-- **components** — UI-компоненты (карточки, layout, меню)
+- **widgets** — композиция UI (layout, меню)
 - **entities** — доменные сущности (contacts, groups)
 - **features** — бизнес-фичи (favorites, contacts-filter)
 - **shared** — переиспользуемые утилиты, api, hooks
@@ -96,12 +96,12 @@
 
 ## Redux-состояние
 
-- Глобальное состояние (Redux)
+- UI state (Redux Toolkit slices):
+  - избранные контакты
+  - фильтры
 
-- контакты
-- группы
-- избранные контакты
-- фильтры
+- Server state:
+  - контакты и группы загружаются через **RTK Query** и хранятся в **RTK Query cache**
 
 ---
 
@@ -126,11 +126,21 @@
 
 ---
 
+## Данные и URL (RTK Query)
+
+По умолчанию данные берутся из файлов в `public/`:
+
+- `public/contacts.json` → `GET /contacts.json`
+- `public/groups.json` → `GET /groups.json`
+
+---
+
 ## Установка и запуск
 
 ```bash
 npm install
 npm start
+npm run build
 ```
 
 ---
