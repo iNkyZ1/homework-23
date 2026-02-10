@@ -2,16 +2,14 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { Col, Row, Alert } from "react-bootstrap";
 
-import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
+import { useAppSelector } from "src/app/store/hooks";
 
 import { FavoriteToggleButton } from "src/features/favorites";
 
 import {
-  loadGroups,
   selectGroupById,
-  selectGroupsError,
-  selectGroupsLoading,
   GroupContactsCard,
+  useGetGroupsQuery,
 } from "src/entities/group";
 
 import {
@@ -19,37 +17,43 @@ import {
   useGetContactsQuery,
   ContactCard,
 } from "src/entities/contact";
+
 import { getApiErrorMessage } from "src/shared/api/getApiErrorMessage";
 
 export function GroupPage() {
   const { groupId } = useParams<{ groupId: string }>();
-  const dispatch = useAppDispatch();
+
+  const {
+    isLoading: groupsLoading,
+    error: groupsError,
+    refetch: refetchGroups,
+  } = useGetGroupsQuery();
 
   const {
     isLoading: contactsLoading,
     error: contactsError,
-    refetch,
+    refetch: refetchContacts,
   } = useGetContactsQuery();
+
+  const groupsErrorMessage = getApiErrorMessage(groupsError);
   const contactsErrorMessage = getApiErrorMessage(contactsError);
 
   const group = useAppSelector((state) =>
     groupId ? selectGroupById(state, groupId) : undefined,
   );
-
   const contacts = useAppSelector(selectAllContacts);
-
-  const groupsLoading = useAppSelector(selectGroupsLoading);
-  const groupsError = useAppSelector(selectGroupsError);
 
   if (groupsLoading || contactsLoading) {
     return <Alert variant="info">Загрузка данных группы...</Alert>;
   }
 
-  if (groupsError) {
+  if (groupsErrorMessage) {
     return (
       <div>
-        <Alert variant="danger">Ошибка загрузки групп: {groupsError}</Alert>
-        <button type="button" onClick={() => dispatch(loadGroups())}>
+        <Alert variant="danger">
+          Ошибка загрузки групп: {groupsErrorMessage}
+        </Alert>
+        <button type="button" onClick={() => refetchGroups()}>
           Повторить
         </button>
       </div>
@@ -62,7 +66,7 @@ export function GroupPage() {
         <Alert variant="danger">
           Ошибка загрузки контактов: {contactsErrorMessage}
         </Alert>
-        <button type="button" onClick={() => refetch()}>
+        <button type="button" onClick={() => refetchContacts()}>
           Повторить
         </button>
       </div>

@@ -1,10 +1,11 @@
 import React, { memo } from "react";
 import { Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { GroupContactsDto } from "src/entities/group/model/GroupContactsDto";
+
+import type { Group } from "../model/types";
 
 interface GroupContactsCardProps {
-  groupContacts: GroupContactsDto;
+  groupContacts: Group;
   withLink?: boolean;
 }
 

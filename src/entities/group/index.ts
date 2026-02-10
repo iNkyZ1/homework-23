@@ -7,8 +7,6 @@ export {
   selectGroupsError,
 } from "./model/selectors";
 
-export { loadGroups } from "./model/thunks";
-
-export { groupsReducer } from "./model/reducer";
+export { groupsApi, useGetGroupsQuery } from "./api/groupsApi";
 
 export type { Group } from "./model/types";

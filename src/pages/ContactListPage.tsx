@@ -4,12 +4,7 @@ import { Alert, Col, Row } from "react-bootstrap";
 import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
 
 import { ContactCard, useGetContactsQuery } from "src/entities/contact";
-
-import {
-  selectAllGroups,
-  selectGroupsError,
-  selectGroupsLoading,
-} from "src/entities/group";
+import { selectAllGroups, useGetGroupsQuery } from "src/entities/group";
 
 import {
   FilterForm,
@@ -22,6 +17,7 @@ import {
 } from "src/features/contacts-filter";
 
 import { FavoriteToggleButton } from "src/features/favorites";
+
 import { getApiErrorMessage } from "src/shared/api/getApiErrorMessage";
 
 export const ContactListPage = memo(() => {
@@ -30,8 +26,14 @@ export const ContactListPage = memo(() => {
   const {
     isLoading: contactsLoading,
     error: contactsError,
-    refetch,
+    refetch: refetchContacts,
   } = useGetContactsQuery();
+
+  const {
+    isLoading: groupsLoading,
+    error: groupsError,
+    refetch: refetchGroups,
+  } = useGetGroupsQuery();
 
   const groups = useAppSelector(selectAllGroups);
   const contacts = useAppSelector(selectFilteredContacts);
@@ -39,16 +41,24 @@ export const ContactListPage = memo(() => {
   const filterName = useAppSelector(selectContactsFilterName);
   const filterGroupId = useAppSelector(selectContactsFilterGroupId);
 
-  const groupsLoading = useAppSelector(selectGroupsLoading);
   const isLoading = contactsLoading || groupsLoading;
 
-  const groupsError = useAppSelector(selectGroupsError);
   const contactsErrorMessage = getApiErrorMessage(contactsError);
-  const error = contactsErrorMessage ?? groupsError;
+  const groupsErrorMessage = getApiErrorMessage(groupsError);
+  const error = contactsErrorMessage ?? groupsErrorMessage;
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
     dispatch(setContactsFilterName(fv.name ?? ""));
     dispatch(setContactsFilterGroup(fv.groupId ? fv.groupId : null));
+  };
+
+  const handleRetry = () => {
+    if (contactsErrorMessage) {
+      refetchContacts();
+      return;
+    }
+
+    refetchGroups();
   };
 
   return (
@@ -66,15 +76,13 @@ export const ContactListPage = memo(() => {
 
       <Col>
         {isLoading ? (
-          <Alert variant="info">Загрузка контактов...</Alert>
+          <Alert variant="info">Загрузка данных...</Alert>
         ) : error ? (
           <div>
             <Alert variant="danger">Ошибка: {error}</Alert>
-            {contactsErrorMessage ? (
-              <button type="button" onClick={() => refetch()}>
-                Повторить
-              </button>
-            ) : null}
+            <button type="button" onClick={handleRetry}>
+              Повторить
+            </button>
           </div>
         ) : contacts.length === 0 ? (
           <Alert variant="secondary">Контактов нет</Alert>

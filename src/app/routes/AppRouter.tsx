@@ -1,7 +1,5 @@
-import { useEffect } from "react";
+import React from "react";
 import { Route, Routes } from "react-router-dom";
-
-import { useAppDispatch } from "src/app/store/hooks";
 
 import { Layout } from "src/widgets/layout/ui/Layout";
 import {
@@ -12,15 +10,7 @@ import {
   GroupPage,
 } from "src/pages";
 
-import { loadGroups } from "src/entities/group/model/thunks";
-
 export function AppRouter() {
-  const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    dispatch(loadGroups());
-  }, [dispatch]);
-
   return (
     <Routes>
       <Route element={<Layout />}>

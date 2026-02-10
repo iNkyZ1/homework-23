@@ -1,19 +1,29 @@
-import type { RootState } from "../../../app/store/types";
+import { createSelector } from "@reduxjs/toolkit";
+
+import type { RootState } from "src/app/store/types";
 import type { Group } from "./types";
 
-export const selectGroupsState = (state: RootState) => state.groups;
+import { groupsApi } from "../api/groupsApi";
+import { getApiErrorMessage } from "src/shared/api/getApiErrorMessage";
 
-export const selectAllGroups = (state: RootState): Group[] =>
-  selectGroupsState(state).data;
+const selectGroupsResult = groupsApi.endpoints.getGroups.select();
 
-export const selectGroupsLoading = (state: RootState): boolean =>
-  selectGroupsState(state).loading;
-
-export const selectGroupsError = (state: RootState): string | null =>
-  selectGroupsState(state).error;
+export const selectAllGroups = createSelector(
+  selectGroupsResult,
+  (result): Group[] => result.data ?? [],
+);
 
 export const selectGroupById = (
   state: RootState,
   groupId: string,
-): Group | undefined =>
-  selectAllGroups(state).find((group) => group.id === groupId);
+): Group | undefined => selectAllGroups(state).find((g) => g.id === groupId);
+
+export const selectGroupsLoading = createSelector(
+  selectGroupsResult,
+  (result): boolean => result.status === "pending",
+);
+
+export const selectGroupsError = createSelector(
+  selectGroupsResult,
+  (result): string | null => getApiErrorMessage(result.error),
+);

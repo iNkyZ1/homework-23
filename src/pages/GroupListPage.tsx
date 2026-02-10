@@ -1,33 +1,30 @@
 import React, { memo } from "react";
 import { Col, Row, Alert } from "react-bootstrap";
 
-import { GroupContactsCard } from "src/entities/group/ui/GroupContactsCard";
-
-import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
+import { useAppSelector } from "src/app/store/hooks";
 
 import {
+  GroupContactsCard,
   selectAllGroups,
-  selectGroupsError,
-  selectGroupsLoading,
-} from "src/entities/group/model/selectors";
-import { loadGroups } from "src/entities/group/model/thunks";
+  useGetGroupsQuery,
+} from "src/entities/group";
+import { getApiErrorMessage } from "src/shared/api/getApiErrorMessage";
 
 export const GroupListPage = memo(() => {
-  const dispatch = useAppDispatch();
+  const { isLoading, error, refetch } = useGetGroupsQuery();
+  const errorMessage = getApiErrorMessage(error);
 
   const groups = useAppSelector(selectAllGroups);
-  const loading = useAppSelector(selectGroupsLoading);
-  const error = useAppSelector(selectGroupsError);
 
-  if (loading) {
+  if (isLoading) {
     return <Alert variant="info">Загрузка групп...</Alert>;
   }
 
-  if (error) {
+  if (errorMessage) {
     return (
       <div>
-        <Alert variant="danger">Ошибка загрузки групп: {error}</Alert>
-        <button type="button" onClick={() => dispatch(loadGroups())}>
+        <Alert variant="danger">Ошибка загрузки групп: {errorMessage}</Alert>
+        <button type="button" onClick={() => refetch()}>
           Повторить
         </button>
       </div>

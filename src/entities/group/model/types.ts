@@ -5,9 +5,3 @@ export type Group = {
   photo: string;
   contactIds: string[];
 };
-
-export type GroupsState = {
-  data: Group[];
-  loading: boolean;
-  error: string | null;
-};
