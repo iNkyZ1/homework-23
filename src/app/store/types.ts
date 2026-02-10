@@ -1,5 +1,4 @@
-import type { store } from "./index";
-import type { rootReducer } from "./rootReducer";
+import { store } from "./index";
 
-export type RootState = ReturnType<typeof rootReducer>;
+export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
