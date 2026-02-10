@@ -11,7 +11,7 @@ export {
   setContactsFilterName,
   setContactsFilterGroup,
   resetContactsFilter,
-} from "./model/actions";
+  contactsFilterReducer,
+} from "./model/slice";
 
 export type { ContactsFilterState } from "./model/types";
-export { contactsFilterReducer } from "./model/reducer";
