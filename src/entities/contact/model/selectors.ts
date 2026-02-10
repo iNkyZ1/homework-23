@@ -1,19 +1,19 @@
+import { createSelector } from "@reduxjs/toolkit";
+
 import type { RootState } from "src/app/store/types";
 import type { Contact } from "./types";
 
-export const selectContactsState = (state: RootState) => state.contacts;
+import { contactsApi } from "../api/contactsApi";
 
-export const selectAllContacts = (state: RootState): Contact[] =>
-  selectContactsState(state).data;
+const selectContactsResult = contactsApi.endpoints.getContacts.select();
 
-export const selectContactsLoading = (state: RootState): boolean =>
-  selectContactsState(state).loading;
-
-export const selectContactsError = (state: RootState): string | null =>
-  selectContactsState(state).error;
+export const selectAllContacts = createSelector(
+  selectContactsResult,
+  (result): Contact[] => result.data ?? [],
+);
 
 export const selectContactById = (
   state: RootState,
   contactId: string,
 ): Contact | undefined =>
-  selectAllContacts(state).find((contact) => contact.id === contactId);
+  selectAllContacts(state).find((c) => c.id === contactId);

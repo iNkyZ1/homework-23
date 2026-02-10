@@ -3,11 +3,7 @@ import { Alert, Col, Row } from "react-bootstrap";
 
 import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
 
-import {
-  ContactCard,
-  selectContactsError,
-  selectContactsLoading,
-} from "src/entities/contact";
+import { ContactCard, useGetContactsQuery } from "src/entities/contact";
 
 import {
   selectAllGroups,
@@ -26,9 +22,16 @@ import {
 } from "src/features/contacts-filter";
 
 import { FavoriteToggleButton } from "src/features/favorites";
+import { getApiErrorMessage } from "src/shared/api/getApiErrorMessage";
 
 export const ContactListPage = memo(() => {
   const dispatch = useAppDispatch();
+
+  const {
+    isLoading: contactsLoading,
+    error: contactsError,
+    refetch,
+  } = useGetContactsQuery();
 
   const groups = useAppSelector(selectAllGroups);
   const contacts = useAppSelector(selectFilteredContacts);
@@ -36,13 +39,12 @@ export const ContactListPage = memo(() => {
   const filterName = useAppSelector(selectContactsFilterName);
   const filterGroupId = useAppSelector(selectContactsFilterGroupId);
 
-  const contactsLoading = useAppSelector(selectContactsLoading);
   const groupsLoading = useAppSelector(selectGroupsLoading);
   const isLoading = contactsLoading || groupsLoading;
 
-  const contactsError = useAppSelector(selectContactsError);
   const groupsError = useAppSelector(selectGroupsError);
-  const error = contactsError || groupsError;
+  const contactsErrorMessage = getApiErrorMessage(contactsError);
+  const error = contactsErrorMessage ?? groupsError;
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
     dispatch(setContactsFilterName(fv.name ?? ""));
@@ -66,7 +68,14 @@ export const ContactListPage = memo(() => {
         {isLoading ? (
           <Alert variant="info">Загрузка контактов...</Alert>
         ) : error ? (
-          <Alert variant="danger">Ошибка: {error}</Alert>
+          <div>
+            <Alert variant="danger">Ошибка: {error}</Alert>
+            {contactsErrorMessage ? (
+              <button type="button" onClick={() => refetch()}>
+                Повторить
+              </button>
+            ) : null}
+          </div>
         ) : contacts.length === 0 ? (
           <Alert variant="secondary">Контактов нет</Alert>
         ) : (

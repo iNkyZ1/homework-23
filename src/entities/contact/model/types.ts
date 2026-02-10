@@ -7,9 +7,3 @@ export type Contact = {
   birthday: string;
   photo: string;
 };
-
-export type ContactsState = {
-  data: Contact[];
-  loading: boolean;
-  error: string | null;
-};

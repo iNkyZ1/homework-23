@@ -15,16 +15,22 @@ import {
 } from "src/entities/group";
 
 import {
-  loadContacts,
   selectAllContacts,
-  selectContactsError,
-  selectContactsLoading,
+  useGetContactsQuery,
   ContactCard,
 } from "src/entities/contact";
+import { getApiErrorMessage } from "src/shared/api/getApiErrorMessage";
 
 export function GroupPage() {
   const { groupId } = useParams<{ groupId: string }>();
   const dispatch = useAppDispatch();
+
+  const {
+    isLoading: contactsLoading,
+    error: contactsError,
+    refetch,
+  } = useGetContactsQuery();
+  const contactsErrorMessage = getApiErrorMessage(contactsError);
 
   const group = useAppSelector((state) =>
     groupId ? selectGroupById(state, groupId) : undefined,
@@ -34,9 +40,6 @@ export function GroupPage() {
 
   const groupsLoading = useAppSelector(selectGroupsLoading);
   const groupsError = useAppSelector(selectGroupsError);
-
-  const contactsLoading = useAppSelector(selectContactsLoading);
-  const contactsError = useAppSelector(selectContactsError);
 
   if (groupsLoading || contactsLoading) {
     return <Alert variant="info">Загрузка данных группы...</Alert>;
@@ -53,13 +56,13 @@ export function GroupPage() {
     );
   }
 
-  if (contactsError) {
+  if (contactsErrorMessage) {
     return (
       <div>
         <Alert variant="danger">
-          Ошибка загрузки контактов: {contactsError}
+          Ошибка загрузки контактов: {contactsErrorMessage}
         </Alert>
-        <button type="button" onClick={() => dispatch(loadContacts())}>
+        <button type="button" onClick={() => refetch()}>
           Повторить
         </button>
       </div>

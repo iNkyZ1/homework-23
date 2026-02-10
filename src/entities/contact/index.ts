@@ -1,13 +1,7 @@
 export { ContactCard } from "./ui/ContactCard";
 
-export {
-  selectAllContacts,
-  selectContactById,
-  selectContactsLoading,
-  selectContactsError,
-} from "./model/selectors";
+export { selectAllContacts, selectContactById } from "./model/selectors";
 
-export { loadContacts } from "./model/thunks";
-export { contactsReducer } from "./model/reducer";
+export { contactsApi, useGetContactsQuery } from "./api/contactsApi";
 
 export type { Contact } from "./model/types";

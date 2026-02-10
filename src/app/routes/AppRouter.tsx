@@ -12,14 +12,12 @@ import {
   GroupPage,
 } from "src/pages";
 
-import { loadContacts } from "src/entities/contact/model/thunks";
 import { loadGroups } from "src/entities/group/model/thunks";
 
 export function AppRouter() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    dispatch(loadContacts());
     dispatch(loadGroups());
   }, [dispatch]);
 
