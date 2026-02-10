@@ -4,6 +4,7 @@ export type { FilterFormValues } from "./ui/FilterForm";
 export {
   selectContactsFilterName,
   selectContactsFilterGroupId,
+  selectFilteredContacts,
 } from "./model/selectors";
 
 export {

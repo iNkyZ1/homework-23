@@ -1,13 +1,12 @@
 import React, { memo } from "react";
 import { Alert, Col, Row } from "react-bootstrap";
 
-import { useAppDispatch, useAppSelector } from "src/shared/lib/storeHooks";
+import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
 
 import {
   ContactCard,
   selectContactsError,
   selectContactsLoading,
-  selectFilteredContacts,
 } from "src/entities/contact";
 
 import {
@@ -21,6 +20,7 @@ import {
   FilterFormValues,
   selectContactsFilterGroupId,
   selectContactsFilterName,
+  selectFilteredContacts,
   setContactsFilterGroup,
   setContactsFilterName,
 } from "src/features/contacts-filter";

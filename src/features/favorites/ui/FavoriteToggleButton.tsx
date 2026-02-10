@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 
-import { useAppDispatch, useAppSelector } from "src/shared/lib/storeHooks";
+import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
 
 import { selectIsFavorite } from "src/features/favorites/model/selectors";
 import { toggleFavorite } from "src/features/favorites/model/actions";

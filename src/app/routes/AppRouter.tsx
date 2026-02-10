@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 
-import { useAppDispatch } from "src/shared/lib/storeHooks";
+import { useAppDispatch } from "src/app/store/hooks";
 
 import { Layout } from "src/widgets/layout/ui/Layout";
 import {

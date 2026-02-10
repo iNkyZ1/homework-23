@@ -3,7 +3,7 @@ import { Col, Row, Alert } from "react-bootstrap";
 
 import { GroupContactsCard } from "src/entities/group/ui/GroupContactsCard";
 
-import { useAppDispatch, useAppSelector } from "src/shared/lib/storeHooks";
+import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
 
 import {
   selectAllGroups,

@@ -2,7 +2,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { Col, Row, Alert } from "react-bootstrap";
 
-import { useAppDispatch, useAppSelector } from "src/shared/lib/storeHooks";
+import { useAppDispatch, useAppSelector } from "src/app/store/hooks";
 
 import { FavoriteToggleButton } from "src/features/favorites";
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { Col, Row, Alert } from "react-bootstrap";
 
-import { useAppSelector } from "src/shared/lib/storeHooks";
+import { useAppSelector } from "src/app/store/hooks";
 import {
   FavoriteToggleButton,
   selectFavoriteContacts,

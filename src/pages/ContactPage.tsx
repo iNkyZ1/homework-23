@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 
-import { useAppSelector } from "src/shared/lib/storeHooks";
+import { useAppSelector } from "src/app/store/hooks";
 
 import { FavoriteToggleButton } from "src/features/favorites";
 
