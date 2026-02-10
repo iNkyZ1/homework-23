@@ -1,7 +1,6 @@
-import type { RootState } from "../../../app/store/types";
-import type { Contact } from "../../../entities/contact/model/types";
+import type { RootState } from "src/app/store/types";
 
-import { selectAllContacts } from "../../../entities/contact/model/selectors";
+import { selectAllContacts, type Contact } from "src/entities/contact";
 
 export const selectFavoritesState = (state: RootState) => state.favorites;
 
