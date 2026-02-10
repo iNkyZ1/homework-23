@@ -8,5 +8,3 @@ export {
   toggleFavorite,
   favoritesReducer,
 } from "./model/slice";
-
-export type { FavoriteContactsDto } from "./model/FavoriteContactsDto";

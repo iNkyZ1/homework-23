@@ -1,17 +1,17 @@
 import { Formik } from "formik";
 import { Button, Col, Form, InputGroup, Row } from "react-bootstrap";
 import React, { memo } from "react";
-import { FormikConfig } from "formik/dist/types";
-import { GroupContactsDto } from "src/entities/group/model/GroupContactsDto";
-
+import type { Group } from "src/entities/group";
 export interface FilterFormValues {
   name: string;
   groupId: string;
 }
 
-interface FilterFormProps extends FormikConfig<Partial<FilterFormValues>> {
-  groupContactsList: GroupContactsDto[];
-}
+type FilterFormProps = {
+  groupContactsList: Group[];
+  initialValues: FilterFormValues;
+  onSubmit: (values: Partial<FilterFormValues>) => void;
+};
 
 export const FilterForm = memo<FilterFormProps>(
   ({ onSubmit, initialValues = {}, groupContactsList }) => {
